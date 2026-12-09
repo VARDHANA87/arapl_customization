@@ -23,43 +23,56 @@ frappe.ui.form.on("Purchase Order Item", {
  * downstream calculation (rate, discount, margin) starts from the MR rate.
  * Rows without an MR, or whose UOM differs from the MR UOM, are left untouched, and the
  * user can still type a different rate by hand.
+ *
+ * MR rates are cached per Material Request Item. Rows can arrive by MR > Create > Purchase
+ * Order, by Get Items From > Material Request, or on a saved draft; any MR item not yet in
+ * the cache is fetched (synchronously) just before the price list is applied.
  */
 window.arapl_keep_mr_rate = {
 	setup(frm) {
 		frm.__arapl_mr_rates = frm.__arapl_mr_rates || {};
-		this.capture_mapped_rates(frm);
 		this.load_rates(frm);
 		this.patch_controller(frm);
 	},
 
-	// A freshly mapped (unsaved) PO still carries the MR rate on each row; capture it
-	// synchronously, before ERPNext's onload_post_render applies the price list.
-	capture_mapped_rates(frm) {
-		if (!frm.doc.__islocal) return;
-		(frm.doc.items || []).forEach((row) => {
-			if (row.material_request_item && row.rate && !frm.__arapl_mr_rates[row.name]) {
-				frm.__arapl_mr_rates[row.name] = { rate: row.rate, uom: row.uom };
-			}
-		});
-	},
-
-	// For saved drafts, read the MR rates from the server.
+	// Prefetch MR rates for the rows already on the form, so later price list
+	// applications rarely need the synchronous fallback.
 	load_rates(frm) {
-		if (frm.doc.__islocal || frm.doc.docstatus !== 0) return;
-		const pending = (frm.doc.items || []).filter(
-			(row) => row.material_request_item && !frm.__arapl_mr_rates[row.name]
-		);
-		if (!pending.length) return;
+		if (frm.doc.docstatus !== 0) return;
+		const missing = this.missing_mr_items(frm, frm.doc.items || []);
+		if (!missing.length) return;
 
 		frappe.call({
 			method: "arapl_customization.mr_rate.get_mr_item_rates",
-			args: { mr_items: pending.map((row) => row.material_request_item) },
+			args: { mr_items: missing },
+			callback(r) {
+				Object.assign(frm.__arapl_mr_rates, r.message || {});
+			},
+		});
+	},
+
+	missing_mr_items(frm, rows) {
+		const cache = frm.__arapl_mr_rates || {};
+		const names = rows
+			.map((row) => row.material_request_item)
+			.filter((name) => name && !(name in cache));
+		return [...new Set(names)];
+	},
+
+	// Blocking fetch, used only inside the price list callback where we cannot wait.
+	ensure_rates_sync(frm, rows) {
+		const missing = this.missing_mr_items(frm, rows);
+		if (!missing.length) return;
+
+		frappe.call({
+			method: "arapl_customization.mr_rate.get_mr_item_rates",
+			args: { mr_items: missing },
+			async: false,
 			callback(r) {
 				const rates = r.message || {};
-				pending.forEach((row) => {
-					if (rates[row.material_request_item]) {
-						frm.__arapl_mr_rates[row.name] = rates[row.material_request_item];
-					}
+				// cache misses too (as null) so an MR item without a rate is not refetched
+				missing.forEach((name) => {
+					frm.__arapl_mr_rates[name] = rates[name] || null;
 				});
 			},
 		});
@@ -81,13 +94,21 @@ window.arapl_keep_mr_rate = {
 
 	// Replace the price list rate fetched for MR-linked rows with the MR rate.
 	use_mr_rate(frm, children) {
-		const mr_rates = frm.__arapl_mr_rates || {};
-		(children || []).forEach((child) => {
-			const mr = mr_rates[child.name];
-			if (!mr || !("price_list_rate" in child)) return;
+		frm.__arapl_mr_rates = frm.__arapl_mr_rates || {};
+		const rows = (children || [])
+			.filter((child) => "price_list_rate" in child)
+			.map((child) => ({ child, row: locals[child.doctype] && locals[child.doctype][child.name] }))
+			.filter(({ row }) => row && row.material_request_item);
+		if (!rows.length) return;
 
-			const row = locals[child.doctype] && locals[child.doctype][child.name];
-			if (!row || !row.material_request_item || row.uom !== mr.uom) return;
+		this.ensure_rates_sync(
+			frm,
+			rows.map(({ row }) => row)
+		);
+
+		rows.forEach(({ child, row }) => {
+			const mr = frm.__arapl_mr_rates[row.material_request_item];
+			if (!mr || row.uom !== mr.uom) return;
 
 			child.price_list_rate = mr.rate;
 			if ("rate" in child) child.rate = mr.rate;
