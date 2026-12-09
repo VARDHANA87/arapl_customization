@@ -94,6 +94,10 @@ doctype_js = {
 # before_install = "arapl_customization.install.before_install"
 # after_install = "arapl_customization.install.after_install"
 
+# Budget Control: roles and the Budget Revision approval workflow (only created if missing)
+after_install = "arapl_customization.budget_control.setup.after_migrate"
+after_migrate = "arapl_customization.budget_control.setup.after_migrate"
+
 # Uninstallation
 # ------------
 
@@ -155,6 +159,10 @@ doctype_js = {
 # }
 
 doc_events = {
+	"Budget": {
+		# Budget Control: a Budget with submitted Budget Revisions cannot be cancelled
+		"before_cancel": "arapl_customization.budget_control.budget_hooks.block_cancel_if_revised",
+	},
 	"Purchase Order": {
 		# Block PO submit / Update Items if total PO booking goes over 100% of the Budget
 		"before_submit": "arapl_customization.budget_check.validate_po_budget",
@@ -273,5 +281,20 @@ fixtures = [
 		# Accounts Settings toggle that switches the PO / MR budget check on and off
 		"dt": "Custom Field",
 		"filters": [["name", "=", "Accounts Settings-custom_enable_po_budget_validation"]],
+	},
+	{
+		# Budget Control: original amount and revision totals on each Budget Account row
+		"dt": "Custom Field",
+		"filters": [
+			[
+				"name",
+				"in",
+				[
+					"Budget Account-custom_original_amount",
+					"Budget Account-custom_total_increase",
+					"Budget Account-custom_total_reduction",
+				],
+			]
+		],
 	},
 ]

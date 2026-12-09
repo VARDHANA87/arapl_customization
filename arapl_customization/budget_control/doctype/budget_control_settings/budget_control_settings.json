@@ -1,0 +1,90 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "include_committed",
+  "block_budget_cancel",
+  "max_increase_percent",
+  "section_levels",
+  "approval_levels"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "On: available = budget minus submitted POs, pending Purchase Material Requests and non-PO spend (the same figure the PO / MR budget check uses). Off: only actual GL spend is subtracted.",
+   "fieldname": "include_committed",
+   "fieldtype": "Check",
+   "label": "Count open orders when checking availability"
+  },
+  {
+   "default": "1",
+   "description": "A Budget with submitted Budget Revisions cannot be cancelled or amended, so its history stays complete.",
+   "fieldname": "block_budget_cancel",
+   "fieldtype": "Check",
+   "label": "Block cancel of a revised Budget"
+  },
+  {
+   "description": "Optional cap on Increase revisions per account line. 0 = no cap.",
+   "fieldname": "max_increase_percent",
+   "fieldtype": "Percent",
+   "label": "Max total increase (% of original)"
+  },
+  {
+   "description": "The approver of a revision must hold the role of the level its amount falls in (the larger of total From and total To). With no rows, the Budget Approver role approves everything. Approvers also need the Budget Approver role to use the workflow.",
+   "fieldname": "section_levels",
+   "fieldtype": "Section Break",
+   "label": "Approval Levels"
+  },
+  {
+   "fieldname": "approval_levels",
+   "fieldtype": "Table",
+   "label": "Approval Levels",
+   "options": "Budget Approval Level"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Budget Control",
+ "name": "Budget Control Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Accounts Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Budget Controller"
+  },
+  {
+   "read": 1,
+   "role": "Budget Approver"
+  },
+  {
+   "read": 1,
+   "role": "Budget Requester"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
