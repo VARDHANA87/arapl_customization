@@ -162,6 +162,13 @@ doc_events = {
 	"Budget": {
 		# Budget Control: a Budget with submitted Budget Revisions cannot be cancelled
 		"before_cancel": "arapl_customization.budget_control.budget_hooks.block_cancel_if_revised",
+		# ERPNext's PO / MR budget stop counts provisionally received PO lines twice; while
+		# ARAPL's own check is on, set those Budget actions to Ignore (po_mr_check.py)
+		"validate": "arapl_customization.budget_control.po_mr_check.set_po_mr_actions_to_ignore",
+		"before_update_after_submit": "arapl_customization.budget_control.po_mr_check.set_po_mr_actions_to_ignore",
+	},
+	"Accounts Settings": {
+		"on_update": "arapl_customization.budget_control.po_mr_check.on_accounts_settings_update",
 	},
 	"Purchase Order": {
 		# Block PO submit / Update Items if total PO booking goes over 100% of the Budget
