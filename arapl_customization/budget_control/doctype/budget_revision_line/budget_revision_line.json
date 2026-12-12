@@ -1,0 +1,133 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "direction",
+  "budget",
+  "account",
+  "amount",
+  "column_break_against",
+  "budget_against",
+  "against_value",
+  "is_new_account",
+  "section_figures",
+  "current_budget",
+  "actual_expense",
+  "column_break_figures",
+  "committed_amount",
+  "available_amount"
+ ],
+ "fields": [
+  {
+   "columns": 1,
+   "description": "From = take away (reduce), To = add (increase)",
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Direction",
+   "options": "\nFrom\nTo",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "budget",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Budget",
+   "options": "Budget",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Account",
+   "options": "Account",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_against",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "budget_against",
+   "fieldtype": "Data",
+   "label": "Budget Against",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "against_value",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Against",
+   "read_only": 1
+  },
+  {
+   "description": "The account is not on the Budget yet; a row is added on submit",
+   "fieldname": "is_new_account",
+   "fieldtype": "Check",
+   "label": "New Account Line",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_figures",
+   "fieldtype": "Section Break",
+   "label": "Figures at the time of the revision"
+  },
+  {
+   "fieldname": "current_budget",
+   "fieldtype": "Currency",
+   "label": "Current Budget",
+   "read_only": 1
+  },
+  {
+   "fieldname": "actual_expense",
+   "fieldtype": "Currency",
+   "label": "Actual Expense",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_figures",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "committed_amount",
+   "fieldtype": "Currency",
+   "label": "Committed (POs and MRs)",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "available_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Available",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Budget Control",
+ "name": "Budget Revision Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
