@@ -23,13 +23,9 @@ def execute():
 
 	# Workspace links / shortcuts that still carry the old short label
 	for dt in ("Workspace Link", "Workspace Shortcut"):
-		frappe.db.sql(
-			f"update `tab{dt}` set link_to=%s where link_to=%s",
-			(NEW, OLD),
-		)
-		frappe.db.sql(
-			f"update `tab{dt}` set label=%s where link_to=%s and label=%s",
-			(NEW_LABEL, NEW, OLD_LABEL),
+		frappe.db.set_value(dt, {"link_to": OLD}, "link_to", NEW, update_modified=False)
+		frappe.db.set_value(
+			dt, {"link_to": NEW, "label": OLD_LABEL}, "label", NEW_LABEL, update_modified=False
 		)
 
 	# Workspace page layout refers to shortcuts by label
