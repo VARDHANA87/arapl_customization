@@ -2,7 +2,7 @@ import frappe
 
 
 @frappe.whitelist()
-def get_mr_item_rates(mr_items):
+def get_mr_item_rates(mr_items: str | list) -> dict:
 	"""Return {material_request_item: {"rate", "uom"}} for the given Material Request Item names.
 
 	Used by the Purchase Order form to keep the Material Request rate on

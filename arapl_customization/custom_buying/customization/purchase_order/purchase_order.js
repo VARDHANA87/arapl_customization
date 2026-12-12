@@ -1,4 +1,4 @@
-/* global get_expense_account */
+/* global get_expense_account, arapl_keep_mr_rate */
 frappe.ui.form.on("Purchase Order", {
 	onload(frm) {
 		arapl_keep_mr_rate.setup(frm);
@@ -80,11 +80,16 @@ window.arapl_keep_mr_rate = {
 
 	patch_controller(frm) {
 		const cscript = frm.cscript;
-		if (!cscript || cscript.__arapl_mr_rate_patched || !cscript._set_values_for_item_list) return;
+		if (!cscript || cscript.__arapl_mr_rate_patched || !cscript._set_values_for_item_list)
+			return;
 
 		const original = cscript._set_values_for_item_list;
 		cscript._set_values_for_item_list = function (children) {
-			if (this.frm && this.frm.doctype === "Purchase Order" && this.frm.doc.docstatus === 0) {
+			if (
+				this.frm &&
+				this.frm.doctype === "Purchase Order" &&
+				this.frm.doc.docstatus === 0
+			) {
 				arapl_keep_mr_rate.use_mr_rate(this.frm, children);
 			}
 			return original.call(this, children);
@@ -97,7 +102,10 @@ window.arapl_keep_mr_rate = {
 		frm.__arapl_mr_rates = frm.__arapl_mr_rates || {};
 		const rows = (children || [])
 			.filter((child) => "price_list_rate" in child)
-			.map((child) => ({ child, row: locals[child.doctype] && locals[child.doctype][child.name] }))
+			.map((child) => ({
+				child,
+				row: locals[child.doctype] && locals[child.doctype][child.name],
+			}))
 			.filter(({ row }) => row && row.material_request_item);
 		if (!rows.length) return;
 
