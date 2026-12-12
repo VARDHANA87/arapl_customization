@@ -6,7 +6,7 @@ frappe.pages["arapl-mis-dashboard"].on_page_load = function (wrapper) {
 		"po-pivot-summary": {
 			title: "MIS · Purchase Order Pivot Summary",
 			url: "/api/method/arapl_customization.mis_reports.builders.view_po_pivot_summary",
-			standard_report: "Purchase Order Pivot Summary v3",
+			standard_report: "Purchase Order Budget Balance With Company Currency",
 		},
 	};
 
