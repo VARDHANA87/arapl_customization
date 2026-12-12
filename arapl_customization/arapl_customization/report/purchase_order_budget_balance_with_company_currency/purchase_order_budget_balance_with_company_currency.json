@@ -10,14 +10,14 @@
  "idx": 0,
  "is_standard": "Yes",
  "letter_head": "arapl",
- "modified": "2026-11-03 10:00:00.000000",
+ "modified": "2026-12-12 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Arapl Customization",
- "name": "Purchase Order Pivot Summary v3",
+ "name": "Purchase Order Budget Balance With Company Currency",
  "owner": "Administrator",
  "prepared_report": 0,
  "ref_doctype": "Purchase Order",
- "report_name": "Purchase Order Pivot Summary v3",
+ "report_name": "Purchase Order Budget Balance With Company Currency",
  "report_type": "Script Report",
  "roles": [
   {
