@@ -1,7 +1,7 @@
 /*
  * Arapl MIS navigation glue.
  *
- * Adds a "MIS Dashboard" button to the Purchase Order Pivot Summary v3 report
+ * Adds a "MIS Dashboard" button to the Purchase Order Budget Balance With Company Currency report
  * and removes it again as soon as another query report is opened (the query
  * report page is a single shared Page instance, so the button has to be
  * cleaned up on route change).
@@ -11,7 +11,7 @@
 frappe.provide("arapl.mis.nav");
 
 (function () {
-	var REPORT = "Purchase Order Pivot Summary v3";
+	var REPORT = "Purchase Order Budget Balance With Company Currency";
 	var PAGE = "arapl-mis-dashboard";
 	var LABEL = __("MIS Dashboard");
 

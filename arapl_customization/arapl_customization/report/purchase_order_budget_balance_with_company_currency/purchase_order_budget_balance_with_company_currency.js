@@ -1,4 +1,4 @@
-frappe.query_reports["Purchase Order Pivot Summary v3"] = {
+frappe.query_reports["Purchase Order Budget Balance With Company Currency"] = {
 	filters: [
 		{
 			fieldname: "from_date",

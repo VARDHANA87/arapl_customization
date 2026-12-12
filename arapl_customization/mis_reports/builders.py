@@ -2,7 +2,7 @@
 Arapl MIS — Purchase Order Pivot dashboard.
 
 Mirrors the Univision MIS pattern:
-  * SQL-driven data (same semantics as the "Purchase Order Pivot Summary v3"
+  * SQL-driven data (same semantics as the "Purchase Order Budget Balance With Company Currency"
     Script Report — project is resolved from PO Item first, PO header second)
   * Jinja HTML dashboard rendered by a whitelisted endpoint
   * embedded in the /app/arapl-mis-dashboard desk page via iframe
@@ -27,7 +27,7 @@ from frappe.utils import (
 	nowdate,
 )
 
-from arapl_customization.arapl_customization.report.purchase_order_pivot_summary_v3.purchase_order_pivot_summary_v3 import (
+from arapl_customization.arapl_customization.report.purchase_order_budget_balance_with_company_currency.purchase_order_budget_balance_with_company_currency import (
 	get_budget_left,
 	row_key,
 )
@@ -256,7 +256,7 @@ def _ctx_po_pivot_summary(
 	rows = get_pivot_rows(filters)
 
 	# Budget left after each PO, in company currency (same figure as Balance Amount in the
-	# Purchase Order Pivot Summary v3 report).
+	# Purchase Order Budget Balance With Company Currency report).
 	budget_left = get_budget_left()
 	company_currency = (
 		frappe.get_cached_value("Company", frappe.defaults.get_user_default("Company"), "default_currency")
