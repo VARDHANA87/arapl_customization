@@ -6,3 +6,4 @@ arapl_customization.patches.v1_0.rename_po_pivot_summary_v3_report
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
 arapl_customization.patches.v1_0.ignore_erpnext_po_mr_budget_action
+arapl_customization.patches.v1_0.add_po_budget_report_to_buying_workspace
